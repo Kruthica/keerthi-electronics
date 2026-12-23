@@ -1,0 +1,96 @@
+/* Keep each original frame intact, including the counter and the TV. */
+.photos{align-items:start;gap:14px}
+.photos div,.photos div:first-child{aspect-ratio:auto;overflow:visible}
+.photos img{display:block;width:100%;height:auto;object-fit:contain;transform:none;border-radius:8px}
+.spread+.spread{grid-template-columns: .82fr 1.18fr}
+.enlarge{display:block;width:100%;position:relative;padding:0;border:0;border-radius:8px;cursor:zoom-in;background:transparent}
+.enlarge:after{content:'⛶';position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#0b1c30df;color:white;font-size:24px}
+.enlarge:hover:after,.enlarge:focus-visible:after{background:#07577f}
+.viewer{padding:10px;border:0;background:#0f1f33;color:white;border-radius:12px;max-width:96vw;max-height:96dvh;text-align:center}
+.viewer::backdrop{background:#020b16da}
+.viewer img{display:block;max-width:90vw;max-height:calc(94dvh - 84px);margin:auto;border-radius:6px}
+.viewer button{margin-top:10px;font-size:16px;padding:10px 22px}
+body:has(.viewer[open]){overflow:hidden}
+.theme{font-weight:bold;font-size:14px;white-space:nowrap;min-height:42px;padding:8px 13px;border-radius:24px}
+.theme:before{content:'☀';margin-right:6px;font-size:19px;vertical-align:middle;color:#ffbd70}
+header nav{gap:clamp(10px,2vw,28px)}
+@media(min-width:851px) and (max-width:1120px){
+ header nav{width:96%;gap:12px;font-size:14px}
+ header nav .brand{font-size:18px;max-width:108px}
+ header nav .cta{padding:12px}
+ html:lang(ta) header nav{gap:9px;font-size:13px}
+}
+@media(max-width:850px){
+ header nav,html:lang(ta) header nav{display:grid;grid-template-columns:1fr auto auto auto;gap:4px 10px;height:auto;padding:6px 0}
+ header nav .desk{display:block;grid-row:2;padding:9px 0;text-align:left}
+ header nav .desk:nth-child(3){grid-column:2}
+ header nav .desk:nth-child(4){grid-column:3}
+ header nav .theme{grid-area:2/4;min-height:36px;padding:5px 8px;font-size:13px}
+ header nav a:not(.desk){grid-row:1}
+ header nav .brand{max-width:100px}
+ section,#film #services,#film #about,main #contact{scroll-margin-top:120px}
+}
+@media(max-width:480px){
+ header nav,html:lang(ta) header nav{gap:3px 5px}
+ .theme:before{display:none}
+ header nav .theme{padding:5px}
+ html:lang(ta) header nav .desk:nth-child(3){max-width:74px}
+}
+@media(max-width:375px){
+ header nav .brand,html:lang(ta) header nav .brand{font-size:14px;max-width:75px}
+ header nav .theme,html:lang(ta) header nav a{font-size:12px}
+}
+@media(max-height:600px) and (min-width:500px){
+ header nav,html:lang(ta) header nav{display:flex;flex-wrap:nowrap}
+ header nav .desk{display:none}
+}
+[data-theme=light] .theme:before{content:'☾';color:#15395c}
+[data-theme=light] body,[data-theme=light] #about,[data-theme=light] .viewer{background:#f6fafd;color:#102a43}
+[data-theme=light] header{background:#fffffffa;border-bottom:1px solid #cedce8}
+[data-theme=light] p{color:#354f65}
+[data-theme=light] :is(em,small,.link,.directions,.return){color:#00658c}
+[data-theme=light] .cta,[data-theme=light] .skip,[data-theme=light] button[aria-pressed=true]{background:#0b4c76;color:white;border-color:#0b4c76}
+[data-theme=light] button:not(.enlarge,footer button,[aria-pressed=true]){background:#fff;color:#163852;border-color:#809cb3}
+[data-theme=light] .world{background:#daeaf6}
+[data-theme=light] .room:before{background:radial-gradient(ellipse at 50% 45%,#fff,#d7eaf7 57%,#a0c1da)}
+[data-theme=light] .table{background:linear-gradient(#afcadc,#eaf3fb 55%,#f6fafd);border-color:#8ea9bc}
+[data-theme=light] .room h1 em{color:#ffca88}
+[data-theme=light] .room .set{box-shadow:0 2px 2px #142335,0 22px 40px -10px #102f504d}
+[data-theme=light] footer{color:#112e47}
+[data-theme=light] footer button:before{background:radial-gradient(circle at 50% 30%,currentColor 1px,transparent 2px)}
+[data-theme=light] footer{background:#f6fafdea;color:#112e47;width:96%;left:2%;padding:0 3%;border-radius:12px}
+[data-theme=light] .caption p{color:white}
+[data-theme=light] #services>div{background:#fffffff7;border-left-color:#e28828}
+[data-theme=light] .grid .card{background:transparent;color:#07577f;border-color:#b4cbdc}
+[data-theme=light] .grid .card:hover{color:#123656}
+[data-theme=light] .spread+.spread,[data-theme=light] #about{border-color:#c4d7e5}
+[data-theme=light] :focus-visible{outline-color:#0875aa}
+.contact-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:12px}
+.contact-actions .cta,.whatsapp{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:14px 18px;min-height:48px;border-radius:10px;font-weight:bold;white-space:nowrap}
+.whatsapp{background:#92ebbf;color:#06352b}
+.whatsapp:hover{background:#aff7d5}
+[data-theme=light] .whatsapp{background:#08794e;color:white}
+[data-theme=light] .whatsapp:hover{background:#056040}
+@media(max-width:520px){
+ .contact-actions{width:100%;gap:8px}
+ .contact-actions a{flex:1;padding:13px 10px;font-size:15px}
+}
+@media(max-width:375px){
+ html:lang(ta) header nav .desk:nth-child(3){max-width:63px}
+ html:lang(ta) header nav .theme{padding-inline:3px}
+ header nav .desk:nth-child(4){text-align:center}
+}
+
+.metrics-controls{text-align:center;padding:8px 0 30px}
+.metrics-controls[hidden],#metrics-choice[hidden]{display:none}
+#metrics-settings{color:inherit;background:transparent;border:none;text-decoration:underline;text-underline-offset:4px}
+#metrics-choice{position:fixed;z-index:9;bottom:14px;right:14px;width:min(400px,calc(100% - 28px));max-height:55svh;overflow:auto;padding:16px 18px;display:block;text-align:left;background:#14283d;color:white;border:1px solid #738ca1;border-radius:14px;box-shadow:0 6px 24px #071a3133}
+#metrics-choice p{color:inherit;margin:0 0 12px;font:normal 15px/1.45 Arial}
+#metrics-choice>div{display:flex;gap:10px}
+#metrics-choice button{flex:1;padding:10px 6px;min-height:42px;font-size:14px}
+[data-theme=light] #metrics-choice{background:white;color:#102a43}
+@media(min-width:851px){body:has(#film:not(.finished)) #metrics-choice{bottom:90px}}
+@media(max-width:850px){#metrics-choice{bottom:8px;padding:12px}#metrics-choice p{font-size:14px}}
+@media(max-width:850px) and (min-height:650px){
+ body:has(#film:not(.finished)) #metrics-choice{bottom:116px}
+}
